@@ -1,0 +1,16 @@
+# Base template, revision 1.  ``db.dsn`` is one combined connection string.
+app:
+  name: orders
+  replicas: 2
+  log_level: info
+
+db:
+  dsn: "postgres://app:s3cret@db.internal:5432/orders"
+  pool_size: 10
+
+cache:
+  host: cache.internal
+  ttl_seconds: 60
+
+features:
+  checkout_v2: false

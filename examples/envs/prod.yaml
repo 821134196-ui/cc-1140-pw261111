@@ -1,0 +1,10 @@
+# Production environment.  It pins the combined field to the database DSN
+# the DBA team signed off on; nobody may change it in this overlay.
+name: prod
+set:
+  app.replicas: 4
+  app.log_level: warn
+  cache.host: cache.prod
+  db.pool_size: 20
+lock:
+  db.dsn: "postgres://app:s3cret@db.internal:5432/orders"

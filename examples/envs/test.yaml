@@ -1,0 +1,11 @@
+# Test environment.  It already deleted the combined field when it moved
+# to per-field connection settings.
+name: test
+set:
+  app.replicas: 1
+  app.log_level: debug
+  cache.host: cache.test
+delete:
+  db.dsn: moved to db.host/db.name in test
+lock:
+  features.checkout_v2: false
